@@ -22,8 +22,17 @@ return {
     vim.keymap.set('n', '<Leader>rr', function()
       term('go run .')
     end, { buffer = true, desc = '[R]un Go' })
-    vim.keymap.set('n', '<Leader>rt', function()
+
+    vim.keymap.set('n', '<Leader>ri', function()
       term('go mod tidy')
     end, { buffer = true, desc = '[R]un Tidy' })
+
+    vim.keymap.set('n', '<Leader>rf', function()
+      term('gofmt -w .')
+    end, { buffer = true, desc = '[R]un [F]ormat' })
+
+    vim.keymap.set('n', '<Leader>rt', function()
+      term('go test ./...')
+    end, { buffer = true, desc = '[R]un [T]ests' })
   end,
 }
